@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Azure Container App Smoke Test</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Container deployment check</p>
+          <h1>Azure Container App Smoke Test</h1>
+          <p class="lede">
+            A tiny Node.js app with a polished UI, health endpoint, and runtime
+            metadata so you can confirm an Azure Container Apps deployment fast.
+          </p>
+        </div>
+        <div class="status-panel" aria-live="polite">
+          <span class="pulse" aria-hidden="true"></span>
+          <div>
+            <p class="status-label">Service status</p>
+            <strong id="service-status">Checking...</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Deployment information">
+        <article class="card">
+          <span class="card-icon">01</span>
+          <h2>Runtime</h2>
+          <dl id="runtime-list" class="details">
+            <div><dt>Environment</dt><dd>Loading</dd></div>
+            <div><dt>Node</dt><dd>Loading</dd></div>
+            <div><dt>Host</dt><dd>Loading</dd></div>
+          </dl>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">02</span>
+          <h2>Health</h2>
+          <p class="metric" id="uptime">--</p>
+          <p class="muted">Seconds online from the container process.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">03</span>
+          <h2>Next check</h2>
+          <p>
+            Build the image, push it to your registry, then point Azure Container
+            Apps to the exposed port.
+          </p>
+          <code>PORT=3000 npm start</code>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
